@@ -1,522 +1,225 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>Amplop Cinta 💌</title>
-  <!-- Feather Icons (ringan) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: linear-gradient(145deg, #2b0f1e 0%, #4a1a2f 100%);
-      padding: 16px;
-      margin: 0;
-      touch-action: pan-y;
-    }
-    /* kartu amplop utama */
-    .envelope-card {
-      position: relative;
-      width: 100%;
-      max-width: 400px;
-      background: #fef4e8;
-      background-image: radial-gradient(circle at 20% 30%, #fff6ed 0%, #fce8d9 100%);
-      border-radius: 48px 48px 32px 32px;
-      box-shadow: 0 30px 50px rgba(0,0,0,0.6), 0 0 0 2px #f7d5b0 inset, 0 0 0 4px #fce7d2 inset;
-      padding: 28px 24px 40px;
-      transition: all 0.3s ease;
-      transform-style: preserve-3d;
-      perspective: 800px;
-    }
-    /* efek segel lilin */
-    .envelope-card::before {
-      content: "💌";
-      position: absolute;
-      top: -18px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-8deg);
-      font-size: 48px;
-      filter: drop-shadow(0 8px 12px rgba(160, 60, 40, 0.5));
-      z-index: 10;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    }
-    /* garis dekoratif amplop */
-    .envelope-card::after {
-      content: "";
-      position: absolute;
-      top: 40px;
-      left: 20%;
-      right: 20%;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, #dbaa7a, #c58a5a, #dbaa7a, transparent);
-      border-radius: 100%;
-      opacity: 0.5;
-    }
-
-    /* area lipatan / bukaan amplop */
-    .flap-area {
-      position: relative;
-      margin-top: 20px;
-      margin-bottom: 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-      touch-action: manipulation;
-    }
-    .flap-area:active {
-      transform: scale(0.97);
-    }
-
-    .flap-icon {
-      background: #eccfc0;
-      width: 80px;
-      height: 80px;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      box-shadow: 0 8px 0 #b48a70, 0 12px 20px rgba(80, 30, 10, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 6px;
-      transition: 0.3s;
-    }
-    .flap-icon i {
-      transform: rotate(45deg);
-      font-size: 34px;
-      color: #5f2e1a;
-      text-shadow: 0 2px 4px rgba(255,215,180,0.6);
-      margin-left: 8px;
-      margin-top: 8px;
-    }
-    .flap-text {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: #4f2b1a;
-      background: rgba(255, 235, 215, 0.7);
-      backdrop-filter: blur(3px);
-      padding: 8px 28px;
-      border-radius: 60px;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-      border: 1px solid #eed3be;
-      margin-top: 4px;
-      transition: 0.3s;
-    }
-    .flap-area:hover .flap-text {
-      background: #fae1cc;
-      box-shadow: 0 6px 12px rgba(150, 70, 30, 0.2);
-    }
-
-    /* isi surat (yang muncul setelah buka) */
-    .letter-content {
-      background: #fffbf5;
-      border-radius: 40px 40px 24px 24px;
-      padding: 24px 20px 28px;
-      margin: 16px 0 8px;
-      box-shadow: inset 0 2px 8px rgba(100, 50, 20, 0.08), 0 12px 24px rgba(60, 20, 5, 0.2);
-      border: 1px solid #f5ddd0;
-      transform: scale(0.95) translateY(10px);
-      opacity: 0;
-      max-height: 0;
-      overflow: hidden;
-      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-      visibility: hidden;
-    }
-    .letter-content.open {
-      transform: scale(1) translateY(0);
-      opacity: 1;
-      max-height: 800px;
-      visibility: visible;
-      padding: 28px 20px 32px;
-      margin: 20px 0 12px;
-    }
-
-    /* teks romantis */
-    .love-message {
-      text-align: center;
-      position: relative;
-    }
-    .love-message h2 {
-      font-size: 26px;
-      font-weight: 700;
-      color: #752f1f;
-      margin-bottom: 8px;
-      letter-spacing: 1px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .love-message h2 i {
-      color: #d44c4c;
-      font-size: 28px;
-    }
-    .love-message .sub {
-      font-size: 15px;
-      color: #a5583a;
-      background: #f6e2d4;
-      display: inline-block;
-      padding: 4px 24px;
-      border-radius: 60px;
-      letter-spacing: 1px;
-      margin-bottom: 18px;
-      font-weight: 500;
-    }
-    .love-message p {
-      font-size: 18px;
-      line-height: 1.7;
-      color: #2e1a10;
-      background: rgba(255, 240, 225, 0.5);
-      padding: 18px 14px;
-      border-radius: 36px;
-      backdrop-filter: blur(2px);
-      border: 1px solid #fadac8;
-      margin: 12px 0 18px;
-      font-weight: 500;
-    }
-    .love-message .signature {
-      font-family: 'Georgia', cursive;
-      font-size: 22px;
-      color: #7a3f2b;
-      margin-top: 8px;
-      letter-spacing: 2px;
-      font-style: italic;
-      border-top: 2px dashed #dbb29c;
-      padding-top: 16px;
-      display: inline-block;
-      width: auto;
-      padding-left: 24px;
-      padding-right: 24px;
-    }
-
-    /* tombol aksi (buka/tutup) */
-    .action-btn {
-      background: #bc7a5a;
-      border: none;
-      color: white;
-      font-weight: 600;
-      font-size: 18px;
-      padding: 14px 28px;
-      border-radius: 60px;
-      box-shadow: 0 6px 0 #6d3d28, 0 10px 20px rgba(0,0,0,0.2);
-      cursor: pointer;
-      transition: all 0.1s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      letter-spacing: 1.2px;
-      width: 100%;
-      max-width: 220px;
-      margin: 8px auto 0;
-      touch-action: manipulation;
-    }
-    .action-btn:active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #6d3d28, 0 6px 12px rgba(0,0,0,0.2);
-    }
-    .action-btn i {
-      font-size: 22px;
-    }
-
-    .btn-wrapper {
-      display: flex;
-      justify-content: center;
-      margin-top: 6px;
-    }
-
-    /* wadah efek love & bunga (canvas) */
-    .effect-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 9999;
-      touch-action: none;
-    }
-
-    /* animasi cinta ekstra */
-    .floating-heart {
-      position: fixed;
-      font-size: 36px;
-      pointer-events: none;
-      z-index: 9998;
-      animation: floatUp 3.5s ease-out forwards;
-      opacity: 0.9;
-      filter: drop-shadow(0 4px 12px rgba(220, 40, 40, 0.4));
-    }
-    @keyframes floatUp {
-      0% { opacity: 0.2; transform: translateY(0) scale(0.6) rotate(0deg); }
-      30% { opacity: 1; transform: translateY(-40px) scale(1.1) rotate(6deg); }
-      100% { opacity: 0; transform: translateY(-280px) scale(0.4) rotate(15deg); }
-    }
-
-    .flower-burst {
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      font-size: 44px;
-      animation: flowerPop 2.2s ease-out forwards;
-    }
-    @keyframes flowerPop {
-      0% { opacity: 0; transform: scale(0.2) rotate(-20deg); }
-      20% { opacity: 1; transform: scale(1.3) rotate(5deg); }
-      100% { opacity: 0; transform: scale(0.6) rotate(30deg) translateY(-100px); }
-    }
-
-    /* responsive */
-    @media (max-width: 450px) {
-      .envelope-card { padding: 22px 16px 32px; }
-      .love-message h2 { font-size: 22px; }
-      .love-message p { font-size: 16px; padding: 14px 12px; }
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unduh Video TikTok</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+        .sub {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        input[type="text"] {
+            padding: 14px 16px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: 0.2s;
+            outline: none;
+        }
+        input[type="text"]:focus {
+            border-color: #ff0050;
+        }
+        .btn {
+            background: #ff0050;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: #d90044;
+            transform: scale(0.98);
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 14px;
+            display: none;
+        }
+        #result img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 12px 0;
+        }
+        #result a {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+        #result a:hover {
+            background: #1da85c;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ff0050;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            animation: spin 0.8s linear infinite;
+            margin: 10px auto;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .error {
+            color: #d32f2f;
+            background: #ffebee;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 12px;
+            display: none;
+        }
+        .footer {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #999;
+        }
+    </style>
 </head>
 <body>
-  <!-- CANVAS untuk efek partikel (love & bunga) -->
-  <canvas id="effectCanvas" class="effect-canvas"></canvas>
 
-  <div class="envelope-card" id="envelopeCard">
-    <!-- Area flap (buka amplop) -->
-    <div class="flap-area" id="flapArea">
-      <div class="flap-icon">
-        <i data-feather="mail" style="width: 44px; height: 44px; stroke: #5a2d1a; stroke-width: 1.8;"></i>
-      </div>
-      <div class="flap-text" id="flapText">💗 buka amplop💗</div>
+<div class="card">
+    <h1>🎵 Unduh TikTok</h1>
+    <p class="sub">Tanpa watermark • Gratis • Cepat</p>
+
+    <div class="input-group">
+        <input type="text" id="urlInput" placeholder="Tempelkan link TikTok di sini..." />
+        <button class="btn" id="downloadBtn">⬇️ Unduh Sekarang</button>
     </div>
 
-    <!-- Isi surat romantis -->
-    <div class="letter-content" id="letterContent">
-      <div class="love-message">
-        <h2>
-          <i data-feather="heart" style="color: #d44c4c; width: 28px; height: 28px;"></i>
-          Untuk Tuluss🥰
-          <i data-feather="heart" style="color: #d44c4c; width: 28px; height: 28px;"></i>
-        </h2>
-        <div class="sub">✨ Dari Cikaa✨</div>
-        <p>
-          🌷 <strong>“Aku gak tahu harus mulai dari mana 💖</strong> <br>
-Aku mau jujur sama kamu, sebenarnya aku udah lama suka sama kamu. Aku nggak tahu perasaan kamu gimana, tapi aku cuma mau kamu tahu. Kalau aku serius sama perasaanku.
- Mungkin aku nggak bisa jadi orang yang paling sempurna buat kamu. Tapi aku akan berusaha jadi seseorang yang terbaik untuk kamu. Aku sudah cukup lama menyimpan perasaan ini sendiri, sampai akhirnya aku sadar bahwa lebih baik jujur daripada terus memendamnya. Aku benar-benar suka sama kamu, dan kalau kamu mau… Kamu mau nggak jadi orang yang spesial buat aku ? 🥺💖<br>
-          🫶 <strong>Maukah kamu jadi bagian dari cerita aku?</strong> 💐
-        </p>
-        <div class="signature"> seseorang yang mencitai kamu 💐🥹🫶🏻</div>
-      </div>
+    <div class="loader" id="loader"></div>
+    <div class="error" id="errorMsg">⚠️ Gagal memproses. Pastikan link benar.</div>
+
+    <div id="result">
+        <p style="font-weight:bold; color:#1a1a1a;">✅ Siap diunduh!</p>
+        <div id="videoPreview"></div>
+        <a id="downloadLink" href="#" target="_blank">📥 Unduh Video (No Watermark)</a>
     </div>
 
-    <!-- Tombol aksi (buka/tutup) -->
-    <div class="btn-wrapper">
-      <button class="action-btn" id="toggleBtn">
-        <i data-feather="chevron-down"></i> Buka Surat
-      </button>
-    </div>
-  </div>
+    <p class="footer">💡 Gunakan link dari aplikasi TikTok (contoh: https://vt.tiktok.com/...)</p>
+</div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.js"></script>
-  <script>
-    (function() {
-      // inisialisasi feather
-      feather.replace();
+<script>
+    const urlInput = document.getElementById('urlInput');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const resultDiv = document.getElementById('result');
+    const loader = document.getElementById('loader');
+    const errorMsg = document.getElementById('errorMsg');
+    const videoPreview = document.getElementById('videoPreview');
+    const downloadLink = document.getElementById('downloadLink');
 
-      // DOM elements
-      const flapArea = document.getElementById('flapArea');
-      const letterContent = document.getElementById('letterContent');
-      const toggleBtn = document.getElementById('toggleBtn');
-      const flapText = document.getElementById('flapText');
-
-      // state
-      let isOpen = false;
-
-      // Canvas efek
-      const canvas = document.getElementById('effectCanvas');
-      const ctx = canvas.getContext('2d');
-      let W, H;
-      let particles = [];
-      const MAX_PARTICLES = 180;
-
-      // emoji love & bunga
-      const EMOJIS = ['❤️', '💖', '💕', '🌸', '🌺', '🌷', '🌹', '💗', '✨', '💘'];
-
-      function resizeCanvas() {
-        W = canvas.width = window.innerWidth;
-        H = canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
-      // partikel
-      class Particle {
-        constructor() {
-          this.reset();
+    // -- Fungsi utama --
+    async function handleDownload() {
+        const url = urlInput.value.trim();
+        if (!url) {
+            showError('Masukkan link TikTok terlebih dahulu.');
+            return;
         }
-        reset() {
-          this.x = Math.random() * W;
-          this.y = Math.random() * H - 50;
-          this.size = 16 + Math.random() * 30;
-          this.speedY = 0.8 + Math.random() * 2.5;
-          this.speedX = (Math.random() - 0.5) * 1.2;
-          this.opacity = 0.3 + Math.random() * 0.6;
-          this.emoji = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
-          this.rotation = Math.random() * 360;
-          this.rotSpeed = (Math.random() - 0.5) * 0.02;
-          this.life = 1;
-          this.decay = 0.002 + Math.random() * 0.006;
+
+        // Reset tampilan
+        hideError();
+        resultDiv.style.display = 'none';
+        loader.style.display = 'block';
+        downloadBtn.disabled = true;
+
+        try {
+            // Panggil API (gunakan server proxy gratis)
+            const response = await fetch(`https://tikwm.com/api/?url=${encodeURIComponent(url)}`);
+            const data = await response.json();
+
+            if (!data || !data.data || !data.data.play) {
+                throw new Error('Video tidak ditemukan.');
+            }
+
+            const videoUrl = data.data.play; // URL video tanpa watermark
+            const cover = data.data.cover || '';
+            const title = data.data.title || 'Video TikTok';
+
+            // Tampilkan hasil
+            resultDiv.style.display = 'block';
+            videoPreview.innerHTML = `
+                <p style="margin:6px 0 4px; font-size:14px; color:#333;">${title}</p>
+                ${cover ? `<img src="${cover}" alt="Thumbnail" style="max-height:300px; object-fit:cover;" />` : ''}
+            `;
+            downloadLink.href = videoUrl;
+            downloadLink.download = `tiktok_${Date.now()}.mp4`;
+
+        } catch (error) {
+            showError('Gagal mengunduh. Periksa link atau coba lagi nanti.');
+            console.error(error);
+        } finally {
+            loader.style.display = 'none';
+            downloadBtn.disabled = false;
         }
-        update() {
-          this.y += this.speedY;
-          this.x += this.speedX + Math.sin(this.y * 0.01) * 0.3;
-          this.rotation += this.rotSpeed;
-          this.life -= this.decay;
-          if (this.life < 0.1 || this.y > H + 50) {
-            this.reset();
-            this.y = -20 - Math.random() * 60;
-            this.life = 0.8 + Math.random() * 0.4;
-          }
-        }
-        draw() {
-          ctx.save();
-          ctx.globalAlpha = this.life * this.opacity * 0.8;
-          ctx.translate(this.x, this.y);
-          ctx.rotate(this.rotation);
-          ctx.font = `${this.size}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(this.emoji, 0, 0);
-          ctx.restore();
-        }
-      }
+    }
 
-      // inisialisasi partikel
-      for (let i = 0; i < 70; i++) {
-        const p = new Particle();
-        p.y = Math.random() * H;
-        p.life = 0.5 + Math.random() * 0.7;
-        particles.push(p);
-      }
+    // -- Helper --
+    function showError(msg) {
+        errorMsg.textContent = '⚠️ ' + msg;
+        errorMsg.style.display = 'block';
+    }
+    function hideError() {
+        errorMsg.style.display = 'none';
+    }
 
-      function animateParticles() {
-        ctx.clearRect(0, 0, W, H);
-        particles.forEach(p => {
-          p.update();
-          p.draw();
-        });
-        requestAnimationFrame(animateParticles);
-      }
-      animateParticles();
+    // Event listener
+    downloadBtn.addEventListener('click', handleDownload);
+    urlInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleDownload();
+    });
+</script>
 
-      // === FUNGSI EFEK LOVE & BUNGA (BURST) ===
-      function burstLoveAndFlowers(count = 28) {
-        const emojiList = ['❤️', '💖', '💕', '🌸', '🌺', '🌷', '🌹', '💗', '✨', '💘', '🌼', '💞'];
-        for (let i = 0; i < count; i++) {
-          const el = document.createElement('div');
-          const isFlower = Math.random() > 0.45;
-          el.textContent = isFlower ? 
-            ['🌸','🌺','🌷','🌹','🌼','💐'][Math.floor(Math.random() * 6)] : 
-            ['❤️','💖','💕','💗','💘','💞'][Math.floor(Math.random() * 6)];
-          el.style.position = 'fixed';
-          el.style.pointerEvents = 'none';
-          el.style.zIndex = '9999';
-          el.style.fontSize = (28 + Math.random() * 38) + 'px';
-          el.style.left = (20 + Math.random() * (window.innerWidth - 80)) + 'px';
-          el.style.top = (20 + Math.random() * (window.innerHeight - 120)) + 'px';
-          el.style.transform = `scale(0.2) rotate(${Math.random() * 60 - 30}deg)`;
-          el.style.transition = 'all 1.8s cubic-bezier(0.2, 0.9, 0.3, 1.2)';
-          el.style.opacity = '1';
-          document.body.appendChild(el);
-
-          // animasi
-          requestAnimationFrame(() => {
-            el.style.transform = `scale(${0.8 + Math.random() * 0.7}) rotate(${Math.random() * 60 - 30}deg) translateY(-${60 + Math.random() * 100}px)`;
-            el.style.opacity = '0.9';
-          });
-
-          setTimeout(() => {
-            el.style.opacity = '0';
-            el.style.transform = `scale(0.2) rotate(${Math.random() * 90}deg) translateY(-${120 + Math.random() * 200}px)`;
-            setTimeout(() => el.remove(), 1800);
-          }, 300 + Math.random() * 400);
-        }
-      }
-
-      // === BUKA / TUTUP SURAT ===
-      function toggleLetter(openState) {
-        isOpen = (openState !== undefined) ? openState : !isOpen;
-
-        if (isOpen) {
-          letterContent.classList.add('open');
-          toggleBtn.innerHTML = `<i data-feather="chevron-up"></i> Tutup Surat`;
-          flapText.textContent = '💘 terbuka untukmu';
-          // efek cinta & bunga saat dibuka
-          burstLoveAndFlowers(38);
-          // tambahan efek beruntun
-          setTimeout(() => burstLoveAndFlowers(22), 400);
-          setTimeout(() => burstLoveAndFlowers(16), 900);
-          feather.replace();
-        } else {
-          letterContent.classList.remove('open');
-          toggleBtn.innerHTML = `<i data-feather="chevron-down"></i> Buka Surat`;
-          flapText.textContent = '💗 buka amplop';
-          feather.replace();
-        }
-      }
-
-      // event listeners
-      flapArea.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (!isOpen) {
-          toggleLetter(true);
-        } else {
-          toggleLetter(false);
-        }
-      });
-
-      toggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleLetter();
-        // efek tambahan jika dibuka
-        if (isOpen) {
-          setTimeout(() => burstLoveAndFlowers(20), 200);
-        }
-      });
-
-      // efek tambahan : klik di mana saja (tapi tidak mengganggu)
-      document.addEventListener('click', function(e) {
-        // jika klik di luar elemen, kadang tambahkan efek cinta kecil (opsional)
-        if (Math.random() > 0.7 && isOpen) {
-          burstLoveAndFlowers(6);
-        }
-      });
-
-      // inisialisasi : tutup surat
-      toggleLetter(false);
-
-      // tambahan : saat layar disentuh (mobile) beri efek subtle
-      let touchTimeout;
-      document.addEventListener('touchstart', function() {
-        if (isOpen) {
-          clearTimeout(touchTimeout);
-          touchTimeout = setTimeout(() => {
-            burstLoveAndFlowers(10);
-          }, 300);
-        }
-      });
-
-      console.log('💌 Amplop Cinta siap! Semoga berhasil!');
-    })();
-  </script>
 </body>
 </html>
